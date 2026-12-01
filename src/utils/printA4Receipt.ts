@@ -705,9 +705,9 @@ export async function printA4Receipt(data: ReceiptData): Promise<void> {
 
   <!-- BANK DETAILS -->
   <div class="bank-details no-page-break">
-    <span><span class="label">Bank:</span> Sampath Bank PLC</span>
-    <span><span class="label">Branch:</span> Pottuvil</span>
-    <span><span class="label">Account No:</span> 013010000879</span>
+   <span><span class="label">Bank:</span> Commercial Bank</span>
+    <span><span class="label">Branch:</span> puthukkudiyiruppu</span>
+    <span><span class="label">Account No:</span> 1001149675</span>
     <span><span class="label">Cheque Drawn to:</span> KARRALI Manufacture &amp; Trader's</span>
   </div>
 
