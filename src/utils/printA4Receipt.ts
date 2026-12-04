@@ -612,6 +612,12 @@ export async function printA4Receipt(data: ReceiptData): Promise<void> {
         <span class="label">Due Date:</span>
         <span>with in 60 days</span>
       </div>
+      <div class="field">
+        <span class="label" style="min-width: auto;">Rep:</span>
+        <span>K.thinujan</span>
+        <span class="label" style="min-width: auto;">| P.No:</span>
+        <span>0771424122</span>
+      </div>
     </div>
   </div>
 
