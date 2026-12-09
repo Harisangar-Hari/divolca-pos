@@ -17,6 +17,7 @@ function Shell() {
   const handleLogout = async () => {
     await logoutApi();
     localStorage.removeItem("token");
+    localStorage.removeItem("refreshToken");
     localStorage.removeItem("user");
     navigate("/login", { replace: true });
   };

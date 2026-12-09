@@ -25,6 +25,9 @@ export default function Login() {
             const res = await loginApi({ username, password });
 
             localStorage.setItem("token", res.accessToken);
+            if (res.refreshToken) {
+                localStorage.setItem("refreshToken", res.refreshToken);
+            }
             localStorage.setItem("user", JSON.stringify(res.user));
 
             navigate("/");
