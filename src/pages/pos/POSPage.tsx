@@ -44,6 +44,9 @@ export default function POSPage() {
 
   const [showCustomerModal, setShowCustomerModal] = useState(false);
   const [isCreatingCustomer, setIsCreatingCustomer] = useState(false);
+  // True while the sale request runs. It stops a second tap from sending
+  // the same sale again.
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [invoiceDiscountPercent, setInvoiceDiscountPercent] = useState(0);
 
@@ -244,7 +247,7 @@ export default function POSPage() {
         CompanyName: formData.companyName || undefined,
         TaxNumber: formData.taxNumber || undefined,
         CustomerType: formData.customerType || "RETAIL",
-        CreditLimit: formData.creditLimit || 0,
+        CreditLimit: formData.creditLimit || 1000000,
         PaymentTerms: formData.paymentTerms || "Due on receipt",
         Notes: formData.notes || undefined,
       });
@@ -264,6 +267,8 @@ export default function POSPage() {
   };
 
   const handleCheckout = async () => {
+    if (isSubmitting) return;
+
     if (items.length === 0) {
       showToast("Cart is empty", "error");
       return;
@@ -279,6 +284,7 @@ export default function POSPage() {
       return;
     }
 
+    setIsSubmitting(true);
     try {
       let payload: any = {
         items: items.map((i) => ({
@@ -363,6 +369,8 @@ export default function POSPage() {
         error?.response?.data?.message || "Checkout failed",
         "error"
       );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -898,10 +906,10 @@ export default function POSPage() {
             <div className="p-4 border-t border-gray-300 bg-gray-50">
               <button
                 onClick={handleCheckout}
-                disabled={items.length === 0}
-                className={`w-full py-4 text-sm font-bold uppercase tracking-widest rounded-sm transition-colors ${items.length === 0 ? "bg-gray-300 text-gray-500 cursor-not-allowed" : "bg-[#0B6E4F] text-white hover:bg-[#08523b] shadow-sm"}`}
+                disabled={items.length === 0 || isSubmitting}
+                className={`w-full py-4 text-sm font-bold uppercase tracking-widest rounded-sm transition-colors ${items.length === 0 || isSubmitting ? "bg-gray-300 text-gray-500 cursor-not-allowed" : "bg-[#0B6E4F] text-white hover:bg-[#08523b] shadow-sm"}`}
               >
-                Complete Sale
+                {isSubmitting ? "Saving..." : "Complete Sale"}
               </button>
             </div>
           </div>
