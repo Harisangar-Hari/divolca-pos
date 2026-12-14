@@ -41,17 +41,21 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-[#12171A] flex items-center justify-center p-4 font-sans">
-            <div className="w-full max-w-sm bg-white rounded-2xl shadow-xl p-6 space-y-5">
+        <div className="relative min-h-screen bg-gradient-to-br from-[#3155E8] via-[#2F5BE8] to-[#1B39A8] flex items-center justify-center p-4 font-sans overflow-hidden">
+            {/* soft light shapes behind the card */}
+            <div className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-white/15 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-28 -right-16 h-80 w-80 rounded-full bg-[#8FB4FF]/30 blur-3xl" />
+
+            <div className="relative w-full max-w-sm bg-white/95 backdrop-blur rounded-3xl shadow-2xl shadow-[#0B1B4D]/40 border border-white/40 p-7 space-y-5">
                 {/* HEADER */}
                 <div className="text-center">
-                    <div className="w-14 h-14 rounded-2xl bg-[#0B6E4F] mx-auto flex items-center justify-center text-white font-bold text-xl">
+                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#3A63F5] to-[#1B39A8] mx-auto flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-[#2F5BE8]/40">
                         K
                     </div>
-                    <h1 className="text-xl font-bold mt-3 text-[#14181C]">
+                    <h1 className="text-xl font-bold mt-3 text-[#0F1B33]">
                         Cashier Login
                     </h1>
-                    <p className="text-[13px] text-black/40 mt-0.5">
+                    <p className="text-[13px] text-[#64719A] mt-0.5">
                         Karrali POS Terminal
                     </p>
                 </div>
@@ -59,7 +63,7 @@ export default function Login() {
                 {/* FORM */}
                 <form onSubmit={handleLogin} className="space-y-3">
                     <div>
-                        <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                        <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                             Username
                         </label>
                         <input
@@ -68,12 +72,12 @@ export default function Login() {
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
                             placeholder="Enter username"
-                            className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
 
                     <div>
-                        <label className="text-[12px] font-semibold text-black/50 uppercase tracking-wider">
+                        <label className="text-[12px] font-semibold text-[#55628A] uppercase tracking-wider">
                             Password
                         </label>
                         <input
@@ -81,7 +85,7 @@ export default function Login() {
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
                             placeholder="Enter password"
-                            className="w-full mt-1 border border-black/10 bg-[#FAFAF8] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#0B6E4F]/30 focus:border-[#0B6E4F] transition"
+                            className="w-full mt-1 border border-black/10 bg-[#F4F7FF] p-3 rounded-xl text-[14px] outline-none focus:ring-2 focus:ring-[#2F5BE8]/30 focus:border-[#2F5BE8] transition"
                         />
                     </div>
 
@@ -94,13 +98,13 @@ export default function Login() {
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full bg-[#0B6E4F] hover:bg-[#0A5F44] text-white p-3.5 rounded-xl font-semibold tracking-wide transition shadow-sm disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="w-full bg-gradient-to-r from-[#2F5BE8] to-[#5B7CFF] hover:from-[#2447C7] hover:to-[#4A69F0] text-white p-3.5 rounded-xl font-semibold tracking-wide transition shadow-lg shadow-[#2F5BE8]/30 disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                         {loading ? "Logging in..." : "Login"}
                     </button>
                 </form>
 
-                <p className="text-center text-[11px] text-black/30">
+                <p className="text-center text-[11px] text-[#8A97B8]">
                     Secure POS Access Only
                 </p>
             </div>

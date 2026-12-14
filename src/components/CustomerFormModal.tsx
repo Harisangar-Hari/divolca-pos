@@ -92,8 +92,8 @@ export default function CustomerFormModal({
 
     return (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4 overflow-y-auto">
-            <div className="bg-white border border-gray-300 rounded-sm w-full max-w-2xl shadow-xl max-h-[90vh] overflow-y-auto">
-                <div className="px-5 py-4 border-b border-gray-300 bg-gray-50 sticky top-0 z-10">
+            <div className="bg-white border border-[#DEE7FF] rounded-sm w-full max-w-2xl shadow-xl max-h-[90vh] overflow-y-auto">
+                <div className="px-5 py-4 border-b border-[#DEE7FF] bg-gray-50 sticky top-0 z-10">
                     <h2 className="text-sm font-bold tracking-wider text-gray-800 uppercase">
                         Create Customer
                     </h2>
@@ -114,7 +114,7 @@ export default function CustomerFormModal({
                                     name="name"
                                     value={formData.name}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter name"
                                 />
                             </div>
@@ -126,7 +126,7 @@ export default function CustomerFormModal({
                                     name="phone"
                                     value={formData.phone}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter phone"
                                 />
                             </div>
@@ -139,7 +139,7 @@ export default function CustomerFormModal({
                                     type="email"
                                     value={formData.email}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter email"
                                 />
                             </div>
@@ -151,7 +151,7 @@ export default function CustomerFormModal({
                                     name="companyName"
                                     value={formData.companyName}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter company name"
                                 />
                             </div>
@@ -172,7 +172,7 @@ export default function CustomerFormModal({
                                     name="address"
                                     value={formData.address}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter address"
                                 />
                             </div>
@@ -184,7 +184,7 @@ export default function CustomerFormModal({
                                     name="city"
                                     value={formData.city}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter city"
                                 />
                             </div>
@@ -196,7 +196,7 @@ export default function CustomerFormModal({
                                     name="state"
                                     value={formData.state}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter state"
                                 />
                             </div>
@@ -208,7 +208,7 @@ export default function CustomerFormModal({
                                     name="postalCode"
                                     value={formData.postalCode}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter postal code"
                                 />
                             </div>
@@ -220,7 +220,7 @@ export default function CustomerFormModal({
                                     name="country"
                                     value={formData.country}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter country"
                                 />
                             </div>
@@ -241,7 +241,7 @@ export default function CustomerFormModal({
                                     name="customerType"
                                     value={formData.customerType}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                 >
                                     <option value="RETAIL">Retail</option>
                                     <option value="WHOLESALE">Wholesale</option>
@@ -259,7 +259,7 @@ export default function CustomerFormModal({
                                     name="taxNumber"
                                     value={formData.taxNumber}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter tax number"
                                 />
                             </div>
@@ -274,7 +274,7 @@ export default function CustomerFormModal({
                                     step="0.01"
                                     value={formData.creditLimit || ""}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="0.00"
                                 />
                             </div>
@@ -286,7 +286,7 @@ export default function CustomerFormModal({
                                     name="paymentTerms"
                                     value={formData.paymentTerms}
                                     onChange={handleInputChange}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Due on receipt"
                                 />
                             </div>
@@ -299,7 +299,7 @@ export default function CustomerFormModal({
                                     value={formData.notes}
                                     onChange={handleInputChange}
                                     rows={2}
-                                    className="w-full px-3 py-2 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors resize-none"
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors resize-none"
                                     placeholder="Additional notes..."
                                 />
                             </div>
@@ -307,18 +307,18 @@ export default function CustomerFormModal({
                     </div>
                 </div>
 
-                <div className="px-5 py-4 border-t border-gray-300 bg-gray-50 flex gap-3 sticky bottom-0">
+                <div className="px-5 py-4 border-t border-[#DEE7FF] bg-gray-50 flex gap-3 sticky bottom-0">
                     <button
                         onClick={handleClose}
                         disabled={isLoading}
-                        className="flex-1 bg-white border border-gray-300 hover:bg-gray-100 text-gray-700 py-2.5 rounded-sm transition-colors text-xs font-bold uppercase tracking-wider disabled:opacity-50"
+                        className="flex-1 bg-white border border-[#DEE7FF] hover:bg-gray-100 text-gray-700 py-2.5 rounded-sm transition-colors text-xs font-bold uppercase tracking-wider disabled:opacity-50"
                     >
                         Cancel
                     </button>
                     <button
                         onClick={handleSubmit}
                         disabled={isLoading}
-                        className="flex-1 bg-gray-900 hover:bg-black text-white py-2.5 rounded-sm transition-colors text-xs font-bold uppercase tracking-wider disabled:opacity-50"
+                        className="flex-1 bg-[#2F5BE8] hover:bg-black text-white py-2.5 rounded-sm transition-colors text-xs font-bold uppercase tracking-wider disabled:opacity-50"
                     >
                         {isLoading ? "Saving..." : "Save Customer"}
                     </button>

@@ -118,13 +118,13 @@ export default function CustomerSelect({
     return (
         <div ref={containerRef} className="relative">
             <div className="flex justify-between items-end mb-1.5">
-                <label className="text-xs font-bold tracking-wider text-gray-600 uppercase block">
+                <label className="text-xs font-bold tracking-wider text-[#47547A] uppercase block">
                     {label}
                 </label>
                 <button
                     type="button"
                     onClick={onAddNew}
-                    className="text-gray-600 text-xs font-bold uppercase tracking-wider hover:text-gray-900 flex items-center gap-1"
+                    className="text-[#47547A] text-xs font-bold uppercase tracking-wider hover:text-[#0F1B33] flex items-center gap-1"
                 >
                     <svg
                         width="12"
@@ -153,7 +153,7 @@ export default function CustomerSelect({
                     onFocus={() => setOpen(true)}
                     onKeyDown={handleKeyDown}
                     placeholder={placeholder}
-                    className="w-full px-3 py-2.5 bg-white border border-gray-300 rounded-sm text-sm outline-none focus:border-gray-800 focus:ring-1 focus:ring-gray-800 transition-colors pr-16"
+                    className="w-full px-3 py-2.5 bg-white border border-[#DEE7FF] rounded-xl text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors pr-16"
                 />
 
                 {/* Clear / chevron icons */}
@@ -165,7 +165,7 @@ export default function CustomerSelect({
                                 e.preventDefault();
                                 handleClear();
                             }}
-                            className="text-gray-400 hover:text-gray-700 p-1"
+                            className="text-[#8A97B8] hover:text-[#33405F] p-1"
                             title="Clear"
                         >
                             ✕
@@ -178,7 +178,7 @@ export default function CustomerSelect({
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
-                        className={`text-gray-400 transition-transform ${open ? "rotate-180" : ""
+                        className={`text-[#8A97B8] transition-transform ${open ? "rotate-180" : ""
                             }`}
                     >
                         <path d="M6 9l6 6 6-6" strokeLinecap="round" />
@@ -188,9 +188,9 @@ export default function CustomerSelect({
 
             {/* Dropdown */}
             {open && (
-                <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-gray-300 rounded-sm shadow-lg max-h-64 overflow-y-auto z-30">
+                <div className="absolute top-full left-0 right-0 mt-1 bg-white border border-[#DEE7FF] rounded-xl shadow-lg max-h-64 overflow-y-auto z-30">
                     {filtered.length === 0 ? (
-                        <div className="px-3 py-4 text-center text-sm text-gray-400">
+                        <div className="px-3 py-4 text-center text-sm text-[#8A97B8]">
                             No customers match "{query}"
                         </div>
                     ) : (
@@ -202,9 +202,9 @@ export default function CustomerSelect({
                                     handleSelect(c);
                                 }}
                                 onMouseEnter={() => setHighlightedIndex(index)}
-                                className={`px-3 py-2.5 cursor-pointer border-b border-gray-100 last:border-0 text-sm flex justify-between items-center gap-2 ${index === highlightedIndex
-                                        ? "bg-gray-100"
-                                        : "hover:bg-gray-50"
+                                className={`px-3 py-2.5 cursor-pointer border-b border-[#EEF3FF] last:border-0 text-sm flex justify-between items-center gap-2 ${index === highlightedIndex
+                                        ? "bg-[#F1F5FF]"
+                                        : "hover:bg-[#F7F9FF]"
                                     } ${c.id === selectedCustomerId
                                         ? "bg-blue-50"
                                         : ""
@@ -214,7 +214,7 @@ export default function CustomerSelect({
                                     <p className="font-medium truncate">
                                         {c.name}
                                     </p>
-                                    <p className="text-[11px] font-mono text-gray-500">
+                                    <p className="text-[11px] font-mono text-[#64719A]">
                                         {c.phone}
                                     </p>
                                 </div>

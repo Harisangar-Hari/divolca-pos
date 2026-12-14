@@ -26,12 +26,12 @@ function Shell() {
     <>
       <Toast />
 
-      <div className="flex items-center gap-1 p-2 bg-[#12171A] sticky top-0 z-30">
+      <div className="flex items-center gap-1 p-2 bg-gradient-to-r from-[#2F5BE8] via-[#3A63F5] to-[#5B7CFF] sticky top-0 z-30 shadow-lg shadow-[#2F5BE8]/25">
         <button
           onClick={() => setPage("pos")}
           className={`px-4 py-2 rounded-xl text-[14px] font-medium transition ${page === "pos"
-            ? "bg-[#0B6E4F] text-white shadow-sm"
-            : "text-white/50 hover:text-white/80 hover:bg-white/5"
+            ? "bg-white text-[#2447C7] shadow-md"
+            : "text-white/75 hover:text-white hover:bg-white/15"
             }`}
         >
           POS
@@ -40,8 +40,8 @@ function Shell() {
         <button
           onClick={() => setPage("return")}
           className={`px-4 py-2 rounded-xl text-[14px] font-medium transition ${page === "return"
-            ? "bg-[#4338CA] text-white shadow-sm"
-            : "text-white/50 hover:text-white/80 hover:bg-white/5"
+            ? "bg-white text-[#2447C7] shadow-md"
+            : "text-white/75 hover:text-white hover:bg-white/15"
             }`}
         >
           Returns
@@ -54,17 +54,17 @@ function Shell() {
         {user && (
           <div className="flex items-center gap-3 pr-2">
             <div className="text-right leading-tight">
-              <p className="text-[12px] font-medium text-white/80">
+              <p className="text-[12px] font-medium text-white/95">
                 {user.fullName || user.username}
               </p>
-              <p className="text-[10px] font-mono text-white/40 uppercase">
+              <p className="text-[10px] font-mono text-white/70 uppercase">
                 {user.role}
               </p>
             </div>
 
             <button
               onClick={handleLogout}
-              className="px-3 py-1.5 rounded-lg text-[12px] font-medium bg-red-500/10 text-red-400 hover:bg-red-500/20 hover:text-red-300 transition"
+              className="px-3 py-1.5 rounded-lg text-[12px] font-medium bg-white/15 text-white hover:bg-white/25 transition"
             >
               Logout
             </button>

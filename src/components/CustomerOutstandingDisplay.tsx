@@ -21,9 +21,9 @@ export default function CustomerOutstandingDisplay({
     const hasOutstanding = creditBalance > 0;
 
     return (
-        <div className={`bg-gray-50 border border-gray-200 p-3 rounded-sm ${className}`}>
+        <div className={`bg-[#F7F9FF] border border-[#E5ECFF] p-3 rounded-xl ${className}`}>
             <div className="flex justify-between items-center">
-                <span className="text-xs font-bold tracking-wider text-gray-600 uppercase">
+                <span className="text-xs font-bold tracking-wider text-[#47547A] uppercase">
                     Outstanding Balance
                 </span>
                 <span

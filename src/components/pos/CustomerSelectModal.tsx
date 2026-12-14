@@ -48,7 +48,7 @@ export default function CustomerSelectModal({ onClose, onSelect }: Props) {
                 <div className="flex gap-2">
                     <button
                         onClick={() => setMode("list")}
-                        className="flex-1 bg-gray-200 p-2 rounded"
+                        className="flex-1 bg-[#E4EBFF] p-2 rounded"
                     >
                         Select
                     </button>
@@ -76,10 +76,10 @@ export default function CustomerSelectModal({ onClose, onSelect }: Props) {
                                 <div
                                     key={c.id}
                                     onClick={() => onSelect(c)}
-                                    className="p-2 border rounded cursor-pointer hover:bg-gray-100"
+                                    className="p-2 border rounded cursor-pointer hover:bg-[#F1F5FF]"
                                 >
                                     <p className="font-semibold">{c.name}</p>
-                                    <p className="text-sm text-gray-500">{c.phone}</p>
+                                    <p className="text-sm text-[#64719A]">{c.phone}</p>
                                     <p className="text-xs text-blue-600">
                                         {c.loyaltyPoints} pts • {c.loyaltyTier}
                                     </p>
@@ -108,14 +108,14 @@ export default function CustomerSelectModal({ onClose, onSelect }: Props) {
 
                         <button
                             onClick={handleCreate}
-                            className="w-full bg-green-600 text-white p-2 rounded"
+                            className="w-full bg-[#2F5BE8] text-white p-2 rounded"
                         >
                             Create & Select
                         </button>
                     </>
                 )}
 
-                <button onClick={onClose} className="w-full text-gray-500">
+                <button onClick={onClose} className="w-full text-[#64719A]">
                     Skip Customer
                 </button>
             </div>
