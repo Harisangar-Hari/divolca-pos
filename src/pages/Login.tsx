@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginApi } from "../api/authApi";
+import logo from "../assets/logo.jpeg";
 
 export default function Login() {
     const [username, setUsername] = useState("");
@@ -49,8 +50,12 @@ export default function Login() {
             <div className="relative w-full max-w-sm bg-white/95 backdrop-blur rounded-3xl shadow-2xl shadow-[#0B1B4D]/40 border border-white/40 p-7 space-y-5">
                 {/* HEADER */}
                 <div className="text-center">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#3A63F5] to-[#1B39A8] mx-auto flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-[#2F5BE8]/40">
-                        K
+                    <div className="w-16 h-16 rounded-2xl bg-white mx-auto flex items-center justify-center shadow-lg border border-[#DEE7FF]">
+                        <img
+                            src={logo}
+                            alt="Karrali Logo"
+                            className="h-10 w-10 object-contain"
+                        />
                     </div>
                     <h1 className="text-xl font-bold mt-3 text-[#0F1B33]">
                         Cashier Login
