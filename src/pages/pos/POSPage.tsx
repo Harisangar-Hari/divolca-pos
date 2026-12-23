@@ -244,6 +244,7 @@ export default function POSPage() {
         State: formData.state || undefined,
         PostalCode: formData.postalCode || undefined,
         Country: formData.country || "Bangladesh",
+        Route: formData.route || "Jaffna",
         CompanyName: formData.companyName || undefined,
         TaxNumber: formData.taxNumber || undefined,
         CustomerType: formData.customerType || "RETAIL",

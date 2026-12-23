@@ -10,6 +10,7 @@ export interface Customer {
     city?: string;
     state?: string;
     country?: string;
+    route?: string;
     companyName?: string;
     customerType?: string;
     creditLimit: number;
@@ -36,6 +37,7 @@ export const getCustomers = async (): Promise<Customer[]> => {
         city: c.City || "",
         state: c.State || "",
         country: c.Country || "",
+        route: c.Route || "Jaffna",
         companyName: c.CompanyName || "",
         customerType: c.CustomerType || "RETAIL",
         creditLimit: Number(c.CreditLimit || 0),
@@ -60,6 +62,7 @@ export const createCustomer = async (data: {
     State?: string;
     PostalCode?: string;
     Country?: string;
+    Route?: string;
     CompanyName?: string;
     CustomerType?: string;
     CreditLimit?: number;
@@ -84,6 +87,7 @@ export const getCustomerById = async (id: string): Promise<Customer> => {
         city: c.City || "",
         state: c.State || "",
         country: c.Country || "",
+        route: c.Route || "Jaffna",
         companyName: c.CompanyName || "",
         customerType: c.CustomerType || "RETAIL",
         creditLimit: Number(c.CreditLimit || 0),

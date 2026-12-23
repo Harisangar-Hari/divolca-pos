@@ -10,6 +10,7 @@ interface CustomerFormData {
     state: string;
     postalCode: string;
     country: string;
+    route: string;
     companyName: string;
     taxNumber: string;
     customerType: string;
@@ -34,6 +35,7 @@ const initialFormData: CustomerFormData = {
     state: "jaffna",
     postalCode: "40000",
     country: "Srilanka",
+    route: "Jaffna",
     companyName: "",
     taxNumber: "",
     customerType: "RETAIL",
@@ -222,6 +224,18 @@ export default function CustomerFormModal({
                                     onChange={handleInputChange}
                                     className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
                                     placeholder="Enter country"
+                                />
+                            </div>
+                            <div>
+                                <label className="text-xs font-medium text-gray-700 block mb-1">
+                                    Route
+                                </label>
+                                <input
+                                    name="route"
+                                    value={formData.route}
+                                    onChange={handleInputChange}
+                                    className="w-full px-3 py-2 bg-white border border-[#DEE7FF] rounded-sm text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
+                                    placeholder="Jaffna"
                                 />
                             </div>
                         </div>
