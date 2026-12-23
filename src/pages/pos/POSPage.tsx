@@ -438,7 +438,7 @@ export default function POSPage() {
                       setSelectedResultIndex(-1);
                       searchRef.current?.focus();
                     }}
-                    className="pr-3 text-[#8A97B8] hover:text-[#47547A]"
+                    className="  pr-3 text-[#8A97B8] hover:text-[#47547A]"
                   >
                     ✕
                   </button>
