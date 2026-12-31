@@ -54,6 +54,8 @@ export default function POSPage() {
   const [printSizeModal, setPrintSizeModal] = useState<"A4" | "Thermal" | null>(null);
   const [pendingReceiptData, setPendingReceiptData] = useState<any>(null);
   const [receiptRemark, setReceiptRemark] = useState("");
+  // Optional remark typed on the billing page. It is saved with the sale.
+  const [saleRemark, setSaleRemark] = useState("");
 
   const barcodeRef = useRef<HTMLInputElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
@@ -297,6 +299,7 @@ export default function POSPage() {
         paidAmount: paymentMode === "cash" || paymentMode === "card" ? cash : paidAmount,
         invoiceDiscount: invoiceDiscountAmount,
         paymentMode: paymentMode,
+        remark: saleRemark.trim() || undefined,
       };
 
       let receiptCustomerName = "";
@@ -352,9 +355,11 @@ export default function POSPage() {
         previousOutstanding: customerCreditBalance,
         outstandingBalance: totalOutstanding,
         totalDue: totalOutstanding,
+        remark: saleRemark.trim(),
       });
 
-      setReceiptRemark("");
+      setReceiptRemark(saleRemark.trim());
+      setSaleRemark("");
       setPrintSizeModal("Thermal");
 
       clearCart();
@@ -382,6 +387,7 @@ export default function POSPage() {
     setPrintSizeModal(null);
     setPendingReceiptData(null);
     setReceiptRemark("");
+    setSaleRemark("");
   };
 
   const handlePrintChoice = async (size: "Thermal" | "A4") => {
@@ -389,21 +395,12 @@ export default function POSPage() {
     if (!data) return;
 
     const remark = receiptRemark.trim();
-
-    // Save the remark on the sale so the admin reprint shows it again.
-    if (remark !== (data.remark || "")) {
-      try {
-        if (data.saleId) {
-          await updateSaleRemark(data.saleId, remark);
-          data.remark = remark;
-        }
-      } catch (err: any) {
-        showToast(err?.response?.data?.message || "Remark not saved", "error");
-      }
-    }
-
+    const saleId = data.saleId;
+    const remarkChanged = remark !== (data.remark || "");
     const printData = { ...data, remark: remark || undefined };
 
+    // Print first. Do not wait for the network before window.open,
+    // or the browser blocks the print window.
     if (size === "Thermal") {
       const { printReceipt } = await import("../../utils/printReceipt");
       printReceipt(printData);
@@ -411,6 +408,14 @@ export default function POSPage() {
       const { printA4Receipt } = await import("../../utils/printA4Receipt");
       printA4Receipt(printData);
     }
+
+    // Save the remark on the sale so the admin reprint shows it again.
+    if (remarkChanged && saleId) {
+      updateSaleRemark(saleId, remark).catch((err: any) => {
+        showToast(err?.response?.data?.message || "Remark not saved", "error");
+      });
+    }
+
     handlePrintComplete();
   };
 
@@ -938,7 +943,20 @@ export default function POSPage() {
             </div>
 
             {/* CHECKOUT BUTTON */}
-            <div className="p-4 border-t border-[#DEE7FF] bg-[#F7F9FF]">
+            <div className="p-4 border-t border-[#DEE7FF] bg-[#F7F9FF] space-y-3">
+              <div>
+                <label className="text-xs font-bold tracking-wider text-[#47547A] uppercase block mb-1.5">
+                  Remark (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={saleRemark}
+                  onChange={(e) => setSaleRemark(e.target.value)}
+                  maxLength={500}
+                  className="w-full px-3 py-2.5 bg-white border border-[#DEE7FF] rounded-xl text-sm outline-none focus:border-[#2F5BE8] focus:ring-1 focus:ring-[#2F5BE8] transition-colors"
+                  placeholder="Remark to print on the bill (optional)"
+                />
+              </div>
               <button
                 onClick={handleCheckout}
                 disabled={items.length === 0 || isSubmitting}
