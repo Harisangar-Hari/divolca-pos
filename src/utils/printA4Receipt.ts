@@ -25,11 +25,22 @@ export interface ReceiptData {
   outstandingBalance?: number;
   totalDue?: number;
   previousOutstanding?: number;
+  remark?: string;
 }
 
 // Helper: Format currency with commas
 function fmt(num: number): string {
   return num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+// Helper: Escape text typed by the user before placing it in the bill HTML
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 // Helper: Convert number to words (LKR)
@@ -402,6 +413,23 @@ export async function printA4Receipt(data: ReceiptData): Promise<void> {
       font-size: 10pt;
     }
 
+    /* REMARK - Reduced */
+    .remark-section {
+      margin: 2px 0;
+      padding: 2px 6px;
+      background: #fffbe6;
+      border: 1px solid #f0d58c;
+      font-size: 9pt;
+      flex-shrink: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .remark-section .label {
+      font-weight: bold;
+      margin-right: 4px;
+    }
+
     /* BANK DETAILS - Reduced */
     .bank-details {
       margin: 2px 0;
@@ -708,6 +736,13 @@ export async function printA4Receipt(data: ReceiptData): Promise<void> {
       </tr>
     </table>
   </div>
+
+  <!-- REMARK (only when the user typed one) -->
+  ${data.remark && data.remark.trim() ? `
+  <div class="remark-section no-page-break">
+    <span class="label">Remark:</span><span>${escapeHtml(data.remark.trim())}</span>
+  </div>
+  ` : ''}
 
   <!-- BANK DETAILS -->
   <div class="bank-details no-page-break">

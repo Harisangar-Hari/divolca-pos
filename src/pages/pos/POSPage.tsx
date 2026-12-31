@@ -1,6 +1,6 @@
 //src/pages/pos/POSPage.tsx
 import { useEffect, useRef, useState } from "react";
-import { getProductByBarcode, checkoutSale } from "../../api/posApi";
+import { getProductByBarcode, checkoutSale, updateSaleRemark } from "../../api/posApi";
 import { getProducts } from "../../api/productApi";
 import { useCartStore } from "../../store/cartStore";
 import { useToast } from "../../store/toastStore";
@@ -53,6 +53,7 @@ export default function POSPage() {
   // Print Selection Modal States
   const [printSizeModal, setPrintSizeModal] = useState<"A4" | "Thermal" | null>(null);
   const [pendingReceiptData, setPendingReceiptData] = useState<any>(null);
+  const [receiptRemark, setReceiptRemark] = useState("");
 
   const barcodeRef = useRef<HTMLInputElement | null>(null);
   const searchRef = useRef<HTMLInputElement | null>(null);
@@ -329,6 +330,7 @@ export default function POSPage() {
         : 0;
 
       setPendingReceiptData({
+        saleId: res?.Id,
         invoiceNumber: res?.InvoiceNumber,
         items: items.map((i) => ({
           name: i.name,
@@ -352,6 +354,7 @@ export default function POSPage() {
         totalDue: totalOutstanding,
       });
 
+      setReceiptRemark("");
       setPrintSizeModal("Thermal");
 
       clearCart();
@@ -378,6 +381,37 @@ export default function POSPage() {
   const handlePrintComplete = () => {
     setPrintSizeModal(null);
     setPendingReceiptData(null);
+    setReceiptRemark("");
+  };
+
+  const handlePrintChoice = async (size: "Thermal" | "A4") => {
+    const data = pendingReceiptData;
+    if (!data) return;
+
+    const remark = receiptRemark.trim();
+
+    // Save the remark on the sale so the admin reprint shows it again.
+    if (remark !== (data.remark || "")) {
+      try {
+        if (data.saleId) {
+          await updateSaleRemark(data.saleId, remark);
+          data.remark = remark;
+        }
+      } catch (err: any) {
+        showToast(err?.response?.data?.message || "Remark not saved", "error");
+      }
+    }
+
+    const printData = { ...data, remark: remark || undefined };
+
+    if (size === "Thermal") {
+      const { printReceipt } = await import("../../utils/printReceipt");
+      printReceipt(printData);
+    } else {
+      const { printA4Receipt } = await import("../../utils/printA4Receipt");
+      printA4Receipt(printData);
+    }
+    handlePrintComplete();
   };
 
   const selectedCustomer = customers.find(c => c.id === selectedCustomerId);
@@ -929,28 +963,33 @@ export default function POSPage() {
           <div className="fixed inset-0 bg-black/40 backdrop-blur-[2px] flex items-center justify-center z-50 p-4">
             <div className="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6 space-y-5">
               <h2 className="text-lg font-bold text-[#0F1B33]">Print Receipt</h2>
+
+              <div>
+                <label className="text-xs font-semibold text-[#47547A] block mb-1">
+                  Remark (optional)
+                </label>
+                <input
+                  type="text"
+                  value={receiptRemark}
+                  onChange={(e) => setReceiptRemark(e.target.value)}
+                  maxLength={500}
+                  placeholder="Type a remark to print on the bill"
+                  className="w-full text-sm px-3 py-2 rounded-xl border border-[#DEE7FF] focus:outline-none focus:border-[#2F5BE8]"
+                />
+              </div>
+
               <p className="text-sm text-[#47547A]">Choose your printer size:</p>
 
               <div className="grid grid-cols-2 gap-3">
                 <button
-                  onClick={() => {
-                    import("../../utils/printReceipt").then(({ printReceipt }) => {
-                      printReceipt(pendingReceiptData);
-                    });
-                    handlePrintComplete();
-                  }}
+                  onClick={() => handlePrintChoice("Thermal")}
                   className="py-3 bg-[#EDF2FF] hover:bg-[#E4EBFF] rounded-xl text-sm font-medium transition"
                 >
                   🧾 Thermal
                 </button>
 
                 <button
-                  onClick={() => {
-                    import("../../utils/printA4Receipt").then(({ printA4Receipt }) => {
-                      printA4Receipt(pendingReceiptData);
-                    });
-                    handlePrintComplete();
-                  }}
+                  onClick={() => handlePrintChoice("A4")}
                   className="py-3 bg-[#2F5BE8] text-white hover:bg-[#2447C7] rounded-xl text-sm font-medium transition"
                 >
                   📄 A4 Invoice

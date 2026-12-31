@@ -32,3 +32,9 @@ export const checkoutSale = async (data: any) => {
   const res = await api.post("/sales/checkout", data);
   return res.data;
 };
+
+// Save or clear the optional remark printed on the bill
+export const updateSaleRemark = async (saleId: string, remark: string) => {
+  const res = await api.put(`/sales/${saleId}/remark`, { remark });
+  return res.data;
+};

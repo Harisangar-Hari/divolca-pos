@@ -23,6 +23,17 @@ export interface ReceiptData {
   invoiceDiscount?: number;
   outstandingBalance?: number;
   totalDue?: number;
+  remark?: string;
+}
+
+// Escape text typed by the user before placing it in the receipt HTML
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
 function imageToBase64(src: string): Promise<string> {
@@ -130,6 +141,7 @@ function buildHTML(data: ReceiptData, logoB64: string): string {
   .footer { text-align: center; font-size: 12px; font-weight: bold; margin-top: 3px; }
   .footer-brand { margin-top: 6px; font-size: 10px; }
   .center-text { text-align: center; }
+  .remark { font-size: 12px; font-weight: bold; margin: 2px 0; white-space: pre-wrap; word-break: break-word; }
 </style>
 </head>
 <body>
@@ -212,6 +224,11 @@ function buildHTML(data: ReceiptData, logoB64: string): string {
       ` : ''}
     </tbody>
   </table>
+
+  ${data.remark && data.remark.trim() ? `
+  <hr class="div-dashed">
+  <div class="remark">Remark: ${escapeHtml(data.remark.trim())}</div>
+  ` : ''}
 
   <hr class="div">
   <p class="footer">No Return &bull; No Cash Refund</p>
