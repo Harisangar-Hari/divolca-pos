@@ -255,11 +255,39 @@ export async function printReceipt(data: ReceiptData): Promise<void> {
   const blob = new Blob([html], { type: "text/html;charset=utf-8" });
   const url = URL.createObjectURL(blob);
 
-  const win = window.open(url, "_blank");
-
-  if (win) {
-    win.addEventListener("load", () => {
-      URL.revokeObjectURL(url);
-    });
+  // Open a new window when possible. Some app browsers block or remove
+  // window.open, so fall back to printing from a hidden iframe on this page.
+  if (typeof window.open === "function") {
+    const win = window.open(url, "_blank");
+    if (win) {
+      win.addEventListener("load", () => {
+        URL.revokeObjectURL(url);
+      });
+      return;
+    }
   }
+
+  const iframe = document.createElement("iframe");
+  iframe.style.position = "fixed";
+  iframe.style.right = "0";
+  iframe.style.bottom = "0";
+  iframe.style.width = "0";
+  iframe.style.height = "0";
+  iframe.style.border = "0";
+  iframe.src = url;
+  document.body.appendChild(iframe);
+
+  const cleanup = () => {
+    if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+    URL.revokeObjectURL(url);
+  };
+  const timer = window.setTimeout(cleanup, 60000);
+  iframe.onload = () => {
+    const cw = iframe.contentWindow;
+    if (!cw) return;
+    cw.addEventListener("afterprint", () => {
+      window.clearTimeout(timer);
+      window.setTimeout(cleanup, 2000);
+    });
+  };
 }
